@@ -322,10 +322,28 @@ export const PARTNER_LOGOS = {
     alt: 'Ashesi Venture logo',
   },
   dti: {
-    src: '/assets/partners/logo-dti.webp',
+    src: '/assets/partners/logo-dti-dark.webp',
     width: 120,
     height: 120,
     alt: 'Design & Technology Institute (DTI) logo',
+  },
+  itu: {
+    src: '/assets/partners/logo-itu.webp',
+    width: 95,
+    height: 110,
+    alt: 'International Telecommunication Union (ITU) logo',
+  },
+  mestAfrica: {
+    src: '/assets/partners/logo-mest-africa.webp',
+    width: 280,
+    height: 46,
+    alt: 'MEST Africa logo',
+  },
+  bluecrest: {
+    src: '/assets/partners/logo-bluecrest.webp',
+    width: 106,
+    height: 110,
+    alt: 'BlueCrest College logo',
   },
   palmUniversity: {
     src: '/assets/partners/logo-palm-university.webp',
