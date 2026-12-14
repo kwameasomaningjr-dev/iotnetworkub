@@ -209,10 +209,10 @@ export default function PartnersPage() {
                                 />
                               ) : (
                                 <div className="flex flex-col items-center justify-center text-center">
-                                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-                                    PARTNER
+                                  <span className="rounded border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0369A1]">
+                                    {partner.badge || 'PARTNER'}
                                   </span>
-                                  <span className="mt-1 text-sm font-bold tracking-tight text-[#0F172A] transition-colors group-hover:text-[#0369A1]">
+                                  <span className="mt-1.5 text-sm font-bold tracking-tight text-[#0F172A] transition-colors group-hover:text-[#0369A1]">
                                     {partner.name}
                                   </span>
                                 </div>
