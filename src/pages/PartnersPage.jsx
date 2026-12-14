@@ -4,6 +4,8 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
+  Cpu,
+  Globe2,
   GraduationCap,
   Handshake,
   Layers,
@@ -22,18 +24,28 @@ import {
 } from '../data/siteData';
 
 const CATEGORY_META = {
+  technology: {
+    code: '01 / TECH & RESEARCH',
+    icon: Cpu,
+    badgeClass: 'border-sky-200 bg-sky-50 text-[#0369A1]',
+  },
   government: {
-    code: '01 / PUBLIC SECTOR',
+    code: '02 / PUBLIC SECTOR',
     icon: Building2,
     badgeClass: 'border-sky-200 bg-sky-50 text-[#0369A1]',
   },
   academia: {
-    code: '02 / ACADEMIA',
+    code: '03 / ACADEMIA',
     icon: GraduationCap,
     badgeClass: 'border-emerald-200 bg-emerald-50 text-[#059669]',
   },
+  foundations: {
+    code: '04 / FOUNDATIONS',
+    icon: Globe2,
+    badgeClass: 'border-emerald-200 bg-emerald-50 text-[#059669]',
+  },
   industry: {
-    code: '03 / INDUSTRY',
+    code: '05 / ECOSYSTEM',
     icon: Layers,
     badgeClass: 'border-amber-200 bg-amber-50 text-[#D97706]',
   },
@@ -190,10 +202,21 @@ export default function PartnersPage() {
                         <article className="editorial-card-lift group flex h-full flex-col justify-between p-5">
                           <div>
                             <div className="flex h-24 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white p-4 transition-colors duration-300 group-hover:border-sky-200">
-                              <OptimizedImage
-                                asset={partner.logo}
-                                className="max-h-14 w-auto max-w-full object-contain opacity-90 saturate-[0.85] transition-all duration-300 ease-out group-hover:scale-105 group-hover:opacity-100 group-hover:saturate-100"
-                              />
+                              {partner.logo ? (
+                                <OptimizedImage
+                                  asset={partner.logo}
+                                  className="max-h-14 w-auto max-w-full object-contain opacity-90 saturate-[0.85] transition-all duration-300 ease-out group-hover:scale-105 group-hover:opacity-100 group-hover:saturate-100"
+                                />
+                              ) : (
+                                <div className="flex flex-col items-center justify-center text-center">
+                                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+                                    PARTNER
+                                  </span>
+                                  <span className="mt-1 text-sm font-bold tracking-tight text-[#0F172A] transition-colors group-hover:text-[#0369A1]">
+                                    {partner.name}
+                                  </span>
+                                </div>
+                              )}
                             </div>
                             <h4 className="mt-4 text-base font-semibold tracking-tight text-[#0F172A] transition-colors duration-200 group-hover:text-[#0369A1]">
                               {partner.name}

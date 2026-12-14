@@ -43,9 +43,9 @@ export default function HomePage() {
     <>
       <SEOHead
         title=""
-        description="IoT Network Hub Africa is an impact-driven African tech hub in Accra empowering 20,000+ young Africans across IoT, Embedded AI, Robotics, 5G, Blockchain, and VR/AR."
+        description="IoT Network Hub Africa is an impact-driven African tech hub in Accra with 50,000+ Hub reach across 20+ countries (175,000+ combined with STEMAIDE & Yamoransa Labs) advancing IoT, AI, Robotics, 5G, Blockchain, and VR/AR."
         path="/"
-        ogImage="/assets/hero/hero-home.webp"
+        ogImage="/assets/og-share.webp"
       />
 
       {/* Hero Section */}
@@ -65,7 +65,7 @@ export default function HomePage() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[#059669]" />
                 </span>
                 <p className="mono-eyebrow text-[11px] tracking-[0.12em] text-[#0369A1]">
-                  ACCRA, GHANA · EST. 2018 · 20,000+ COMMUNITY
+                  ACCRA, GHANA · 20+ COUNTRIES · 50,000+ HUB REACH
                 </p>
               </div>
 
@@ -109,7 +109,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <dt className="sr-only">Headquarters</dt>
-                  <dd>NORTH RIDGE · ACCRA</dd>
+                  <dd>GI-KACE · ACCRA, GHANA</dd>
                 </div>
               </dl>
             </div>
@@ -151,6 +151,36 @@ export default function HomePage() {
 
       {/* Impact Metrics Strip */}
       <MetricStrip />
+
+      {/* Recognition & Media Trust Strip (2018–2025) */}
+      <section
+        aria-label="Global recognition and media features"
+        className="border-b border-[#E2E8F0] bg-[#F8FAFC]"
+      >
+        <div className="container-shell py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#475569]">
+              RECOGNISED SINCE 2018
+            </span>
+            <ul className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+              {[
+                'Forbes Africa · The 100 Issues',
+                'BBC Featured (2022 · 2025)',
+                'UNDP AI4DEV Top 50',
+                'UNICEF StartUp Lab',
+                'Top 40 AI 2025',
+              ].map((badge) => (
+                <li
+                  key={badge}
+                  className="rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-[#0F172A] shadow-xs"
+                >
+                  {badge}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* Flagship Initiatives Preview */}
       <section
@@ -427,7 +457,7 @@ export default function HomePage() {
               to="/partners"
               className="group inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0284C7] transition-colors hover:text-[#0369A1]"
             >
-              View All 16 Ecosystem Partners
+              View Full Partner Ecosystem
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"

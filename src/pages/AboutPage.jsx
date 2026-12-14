@@ -12,6 +12,7 @@ import Reveal from '../components/Reveal';
 import {
   CORE_COMMUNITY_LEADS,
   LEADERSHIP_TEAM,
+  RECOGNITION_AWARDS,
 } from '../data/siteData';
 import { HERO_ASSETS, MERCH_ASSETS } from '../data/assets';
 
@@ -238,6 +239,33 @@ export default function AboutPage() {
                   </figcaption>
                 </figure>
               </Reveal>
+            </div>
+          </div>
+
+          {/* Recognition & Awards (2018–2025) */}
+          <div className="mt-14 border-t border-[#E2E8F0] pt-12">
+            <div className="max-w-2xl">
+              <p className="mono-eyebrow">RECOGNITION &amp; AWARDS</p>
+              <h3 className="mt-2 text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+                Recognised Globally &amp; Nationally Since 2018
+              </h3>
+            </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {RECOGNITION_AWARDS.map((award, idx) => (
+                <Reveal key={award.title} delay={idx * 60} direction="up">
+                  <article className="editorial-card-lift h-full p-5">
+                    <span className="inline-block rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0369A1]">
+                      {award.year}
+                    </span>
+                    <h4 className="mt-3 text-sm font-bold leading-snug text-[#0F172A]">
+                      {award.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                      {award.issuer}
+                    </p>
+                  </article>
+                </Reveal>
+              ))}
             </div>
           </div>
         </div>

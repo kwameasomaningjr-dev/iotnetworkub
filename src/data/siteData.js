@@ -9,7 +9,7 @@ export const SITE_INFO = {
   partnershipsEmail: 'partnerships@iotnetworkhub.org',
   phone: '+233 548 889 998',
   digitalAddress: 'GA-079-3146',
-  location: 'North Ridge, Accra, Ghana',
+  location: 'GI-KACE (formerly AITI-KACE), Accra, Ghana',
   foundedYear: 2018,
   socials: {
     telegram: 'https://t.me/iotnetworkhub',
@@ -23,28 +23,61 @@ export const SITE_INFO = {
 
 export const IMPACT_METRICS = [
   {
-    value: '20,000+',
-    label: 'Community Members',
-    detail: 'Active developers, makers & students across Africa',
+    value: '50,000+',
+    label: 'IoT Hub Reach',
+    detail: 'Community members across 20+ countries & 16 chapters',
     accent: 'emerald',
   },
   {
-    value: '25,000+',
-    label: 'Students Impacted',
-    detail: 'Reached via STEMAIDE labs & school deployments',
+    value: '175,000+',
+    label: 'Combined Impact',
+    detail: 'Young people reached with STEMAIDE & Yamoransa Labs',
     accent: 'brand',
   },
   {
-    value: '5,000+',
-    label: 'Hardware & STEM Kits',
-    detail: 'Assembled, localized & distributed to learners',
+    value: '6,000+',
+    label: 'STEMAIDE Kits',
+    detail: '1,200+ guided projects across Africa, UK, USA & Europe',
     accent: 'brand',
   },
   {
-    value: '320+',
-    label: 'Certified Educators',
-    detail: 'Teachers trained in IoT & robotics across Ghana',
+    value: '274',
+    label: 'Schools & Centres',
+    detail: '54 STEMAIDE schools, 30 GIFEC centres & 190+ YM Lab schools',
     accent: 'amber',
+  },
+];
+
+export const RECOGNITION_AWARDS = [
+  {
+    year: '2025',
+    title: 'Top 40 AI 2025 · BBC Feature (STEMAIDE) · Inspiring Change Award',
+    issuer: 'Global AI & National Service / Startup Week Awards',
+  },
+  {
+    year: '2023–2024',
+    title: 'National STEM, National Service & Youth Volunteer Excellence Awards',
+    issuer: 'Ghana SMEs & Startup Week · Mentorship Excellence Awards',
+  },
+  {
+    year: '2022',
+    title: 'BBC World Feature (IoT) & UNICEF StartUp Lab',
+    issuer: 'BBC · UNICEF Innovation Ecosystem',
+  },
+  {
+    year: '2021',
+    title: 'Forbes Africa — The 100 Issues',
+    issuer: '100 Icons, Inventors & Innovations Across Africa',
+  },
+  {
+    year: '2020',
+    title: 'UNDP AI4DEV — 50 Homegrown Innovations',
+    issuer: 'United Nations Development Programme',
+  },
+  {
+    year: '2018',
+    title: 'African Entrepreneurship Award',
+    issuer: 'BMCE Bank of Africa',
   },
 ];
 
@@ -108,14 +141,14 @@ export const INITIATIVES = [
     summary:
       'Built to close the theory-to-practice gap in STEM education, STEMAIDE equips junior high, senior high, and university campuses with localized microcontroller kits, micro-labs, and open-source project curricula.',
     highlights: [
-      'Turnkey STEMAIDE hardware kits with sensors, actuators, and step-by-step project guides',
-      'Certified teacher-training workshops delivered alongside Ghana Education Service (GES)',
-      '25,000+ students reached and 5,000+ kits deployed across schools and community hubs',
+      'Turnkey STEMAIDE hardware kits with sensors, actuators, and 1,200+ guided projects',
+      'Teacher certification delivered across 54 schools alongside Ghana Education Service (GES)',
+      '25,399+ learners reached across 7+ African countries, plus kits shipped to the UK, USA & Czech Republic',
     ],
     stats: [
-      { label: 'Students Reached', value: '25,000+' },
-      { label: 'Kits Distributed', value: '5,000+' },
-      { label: 'Educators Trained', value: '320+' },
+      { label: 'Learners Reached', value: '25,399+' },
+      { label: 'Kits Distributed', value: '6,000+' },
+      { label: 'Partner Schools', value: '54 Schools' },
     ],
     image: EVENT_ASSETS.stemaideKitsTable,
     secondaryImage: EVENT_ASSETS.stemaideClassroom,
@@ -135,9 +168,9 @@ export const INITIATIVES = [
       'Direct mentorship from industry engineers and ecosystem partners',
     ],
     stats: [
-      { label: 'Cadence', value: 'Monthly' },
-      { label: 'Community Reach', value: '20,000+' },
-      { label: 'Host Hubs', value: 'Accra & Campus' },
+      { label: 'Hub Reach', value: '50,000+' },
+      { label: 'Footprint', value: '20+ Countries' },
+      { label: 'Chapters & Labs', value: '16 Chapters · 30 GIFEC' },
     ],
     image: EVENT_ASSETS.iotMeetupWorkshop,
     secondaryImage: HERO_ASSETS.events,
@@ -168,25 +201,47 @@ export const INITIATIVES = [
   },
   {
     id: 'experience-ai',
-    badge: 'APPLIED INTELLIGENCE',
-    title: 'Experience AI Program',
-    subtitle: 'Practical AI literacy & edge intelligence workshops for youth',
+    badge: 'APPLIED INTELLIGENCE · DIVE+',
+    title: 'Experience AI & DIVE+ Program',
+    subtitle: 'Practical AI literacy, prompt engineering & edge intelligence for youth',
     summary:
-      'Delivered in collaboration with pan-African and global AI partners, Experience AI demystifies machine learning, responsible AI, and TinyML deployment for students and educators across Ghana.',
+      'Delivered in collaboration with pan-African and global AI partners, our Experience AI and DIVE+ modules guide students through Discover → Understand → Prompt → Create → Verify → Apply → Showcase.',
     highlights: [
-      'Accessible curriculum introducing data, classification, and ethical AI design',
-      'Edge AI demonstrations connecting sensors with lightweight inference models',
-      'Co-facilitated with AI Association of Ghana (AIAG) and university partners',
+      'Structured DIVE+ curriculum covering pattern recognition, language models, and bias verification',
+      'Edge AI & TinyML demonstrations connecting hardware sensors with lightweight inference models',
+      'Co-facilitated with university departments (UG, KNUST, Academic City) and AI Association of Ghana',
     ],
     stats: [
-      { label: 'Tracks', value: 'Youth & Educators' },
-      { label: 'Stack', value: 'TinyML & Python' },
-      { label: 'Partners', value: 'AIAG + Academia' },
+      { label: 'Framework', value: 'DIVE+ 7-Stage' },
+      { label: 'Stack', value: 'AI Literacy & TinyML' },
+      { label: 'Recognition', value: 'Top 40 AI 2025' },
     ],
     image: EVENT_ASSETS.stemaideDemoBooth,
     secondaryImage: HERO_ASSETS.hardware,
-    ctaLabel: 'Request a School Session',
+    ctaLabel: 'Request a Campus Session',
     internalUrl: '/contact',
+  },
+  {
+    id: 'yamoransa-labs',
+    badge: 'STEAM LABS PARTNERSHIP',
+    title: 'Yamoransa Model Labs (YM Labs)',
+    subtitle: '19 community STEAM, solar ICT & robotics labs across West Africa',
+    summary:
+      'For 8 years, IoT Network Hub Africa has trained educators powering the Yamoransa Model Lab network—bringing solar-powered ICT, 3D printing, and robotics laboratories to over 100,000 students across 190+ schools.',
+    highlights: [
+      '19 community STEAM labs operating across Ghana, The Gambia, and Liberia',
+      '8 consecutive years of hands-on educator capacity building by IoT Network Hub trainers',
+      'Combines with STEMAIDE & GIFEC centres for 274 schools and centres impacted',
+    ],
+    stats: [
+      { label: 'Students Reached', value: '100,000+' },
+      { label: 'Community Labs', value: '19 STEAM Labs' },
+      { label: 'Countries', value: 'GH · GM · LR' },
+    ],
+    image: EVENT_ASSETS.stemaideClassroom,
+    secondaryImage: EVENT_ASSETS.gdiw3dPrinterBooth,
+    ctaLabel: 'Partner on a Lab Deployment',
+    internalUrl: '/partners',
   },
 ];
 
@@ -270,107 +325,88 @@ export const EVENTS = [
 
 export const PARTNER_CATEGORIES = [
   {
-    id: 'government',
-    title: 'Government & Public Sector',
+    id: 'technology',
+    title: 'Technology & Research Networks',
     description:
-      'National education, scientific research, and ICT excellence institutions scaling STEM labs and policy alignment.',
+      'Global technology leaders, hardware platforms, and research networks powering developer tools, connectivity, and edge AI.',
     partners: [
-      {
-        name: 'Ghana Education Service (GES)',
-        role: 'National STEM curriculum & public school deployment partner',
-        logo: PARTNER_LOGOS.ges,
-      },
-      {
-        name: 'CSIR Ghana',
-        role: 'Council for Scientific and Industrial Research — applied R&D collaboration',
-        logo: PARTNER_LOGOS.csir,
-      },
-      {
-        name: 'AITI-KACE',
-        role: 'Ghana-India Kofi Annan Centre of Excellence in ICT — lab hosting & training',
-        logo: PARTNER_LOGOS.aitiKace,
-      },
+      { name: 'Google', role: 'Global technology & developer ecosystem collaboration' },
+      { name: 'NVIDIA', role: 'Edge AI & accelerated computing ecosystem support', logo: PARTNER_LOGOS.nvidia },
+      { name: 'Arduino', role: 'Open-source microcontroller platform & maker alignment', logo: PARTNER_LOGOS.arduino },
+      { name: 'ALX', role: 'Pan-African software engineering & tech talent pipeline' },
+      { name: 'WACREN', role: 'West and Central African Research and Education Network' },
+      { name: 'EURIDICE', role: 'Digital education & interdisciplinary research collaboration' },
+      { name: 'Internet Society', role: 'Open internet governance, connectivity & technical training' },
+    ],
+  },
+  {
+    id: 'government',
+    title: 'Government & Public Agencies',
+    description:
+      'National education, scientific research, and digital inclusion agencies scaling STEM labs and 30+ GIFEC training centres.',
+    partners: [
+      { name: 'Ghana Education Service (GES)', role: 'National STEM curriculum & public school deployment partner', logo: PARTNER_LOGOS.ges },
+      { name: 'GI-KACE (formerly AITI-KACE)', role: 'Ghana-India Kofi Annan Centre of Excellence in ICT — Accra hub & training', logo: PARTNER_LOGOS.aitiKace },
+      { name: 'CSIR Ghana', role: 'Council for Scientific and Industrial Research — applied R&D collaboration', logo: PARTNER_LOGOS.csir },
+      { name: 'GIFEC', role: 'Ghana Investment Fund for Electronic Communications — 30 community training centres' },
+      { name: 'MESTI', role: 'Ministry of Environment, Science, Technology and Innovation' },
+      { name: 'NEIP', role: 'National Entrepreneurship and Innovation Programme' },
+      { name: 'NYA', role: 'National Youth Authority — youth digital skills & outreach' },
+      { name: 'NSA', role: 'National Service Authority — STEM & volunteerism excellence' },
     ],
   },
   {
     id: 'academia',
-    title: 'Academia & Research',
+    title: 'Universities & Training Institutions',
     description:
-      'Universities and technical training institutes hosting campus chapters, hackathons, and robotics sprints.',
+      'Leading universities, technical institutes, and professional associations hosting campus chapters, hackathons, and robotics sprints.',
     partners: [
-      {
-        name: 'Academic City University College',
-        role: 'Campus robotics, engineering hackathons & student innovation partner',
-        logo: PARTNER_LOGOS.academicCity,
-      },
-      {
-        name: 'OpenLabs NIIT Ghana',
-        role: 'Technical workshops, developer bootcamps & classroom host',
-        logo: PARTNER_LOGOS.openlabsNiit,
-      },
-      {
-        name: 'Ghana STEM Network',
-        role: 'National coalition advancing hands-on STEM education',
-        logo: PARTNER_LOGOS.ghanaStem,
-      },
+      { name: 'University of Ghana', role: 'UG Computer Science & campus emerging-tech collaboration' },
+      { name: 'KNUST', role: 'Kwame Nkrumah University of Science and Technology — engineering ecosystem' },
+      { name: 'Academic City University College', role: 'Campus robotics, engineering hackathons & student innovation partner', logo: PARTNER_LOGOS.academicCity },
+      { name: 'Ashesi Venture', role: 'Student entrepreneurship & venture incubation partner' },
+      { name: 'OpenLabs NIIT Ghana', role: 'Technical workshops, developer bootcamps & classroom host', logo: PARTNER_LOGOS.openlabsNiit },
+      { name: 'IIPGH', role: 'Institute of ICT Professionals Ghana — industry standards & mentorship', logo: PARTNER_LOGOS.iipgh },
+      { name: 'AI Association of Ghana (AIAG)', role: 'Joint AI literacy workshops, summits & research community', logo: PARTNER_LOGOS.aiag },
+      { name: 'Ghana STEM Network', role: 'National coalition advancing hands-on STEM education', logo: PARTNER_LOGOS.ghanaStem },
+      { name: 'BlueCrest College', role: 'Tertiary technology training & student chapter host' },
+      { name: 'Design & Technology Institute (DTI)', role: 'Precision fabrication & applied engineering skills' },
+      { name: 'Palm University', role: 'Higher education STEM & leadership collaboration' },
+      { name: 'Jackson Institute of Technology', role: 'Technical training & youth capacity building' },
+    ],
+  },
+  {
+    id: 'foundations',
+    title: 'Development Partners & Foundations',
+    description:
+      'International foundations and development agencies scaling equitable STEM access, youth employability, and digital labs.',
+    partners: [
+      { name: 'Mastercard Foundation', role: 'Youth skills, entrepreneurship & continental impact alignment' },
+      { name: 'UNICEF', role: 'UNICEF StartUp Lab & youth innovation ecosystem partner' },
+      { name: 'GIZ', role: 'Digital transformation & skills development collaboration' },
+      { name: 'British Council', role: 'Education, innovation & cross-border youth programs' },
+      { name: 'ITU', role: 'International Telecommunication Union — digital inclusion & standards' },
+      { name: 'Vodafone Ghana Foundation', role: 'Community connectivity & STEM outreach support' },
+      { name: 'Orange Digital Center', role: 'Digital fabrication, coding & startup acceleration partner' },
     ],
   },
   {
     id: 'industry',
-    title: 'Industry & Ecosystem',
+    title: 'Business & Innovation Ecosystem',
     description:
-      'Global hardware leaders, AI associations, and local implementation partners powering kits, mentorship, and events.',
+      'Corporate institutions, venture hubs, and implementation partners powering kits, mentorship, and continental scale.',
     partners: [
-      {
-        name: 'NVIDIA',
-        role: 'Edge AI & accelerated computing ecosystem support',
-        logo: PARTNER_LOGOS.nvidia,
-      },
-      {
-        name: 'Arduino',
-        role: 'Open-source microcontroller platform & maker community alignment',
-        logo: PARTNER_LOGOS.arduino,
-      },
-      {
-        name: 'AI Association of Ghana (AIAG)',
-        role: 'Joint AI literacy workshops, summits & research community',
-        logo: PARTNER_LOGOS.aiag,
-      },
-      {
-        name: 'IIPGH',
-        role: 'Institute of ICT Professionals Ghana — industry standards & mentorship',
-        logo: PARTNER_LOGOS.iipgh,
-      },
-      {
-        name: 'TechAide',
-        role: 'Educational technology deployment & digital inclusion',
-        logo: PARTNER_LOGOS.techaide,
-      },
-      {
-        name: 'STEMAIDE',
-        role: 'Flagship hardware kit manufacturing & school lab spinout',
-        logo: PARTNER_LOGOS.stemaide,
-      },
-      {
-        name: 'AI Ghana',
-        role: 'Artificial intelligence developer network & research exchange',
-        logo: PARTNER_LOGOS.aiGhana,
-      },
-      {
-        name: 'Implementers',
-        role: 'Community project delivery & social impact execution',
-        logo: PARTNER_LOGOS.implementers,
-      },
-      {
-        name: 'PESONET',
-        role: 'Connectivity and network infrastructure collaboration',
-        logo: PARTNER_LOGOS.pesonet,
-      },
-      {
-        name: 'BRICH',
-        role: 'Ecosystem design & innovation support',
-        logo: PARTNER_LOGOS.brich,
-      },
+      { name: 'Standard Chartered Bank', role: 'Corporate innovation & youth entrepreneurship partner' },
+      { name: 'MEST Africa', role: 'Tech entrepreneurship training & startup ecosystem collaboration' },
+      { name: 'Growth Africa', role: 'Venture acceleration & business scaling support' },
+      { name: 'Djembe Consult', role: 'Pan-African strategic communications & advisory' },
+      { name: 'Ghana Hubs Network', role: 'National coalition of innovation hubs & maker spaces' },
+      { name: 'STEMAIDE', role: 'Flagship hardware kit manufacturing & school lab spinout', logo: PARTNER_LOGOS.stemaide },
+      { name: 'TechAide', role: 'Educational technology deployment & Yamoransa Labs delivery', logo: PARTNER_LOGOS.techaide },
+      { name: 'AI Ghana', role: 'Artificial intelligence developer network & research exchange', logo: PARTNER_LOGOS.aiGhana },
+      { name: 'Implementers', role: 'Community project delivery & social impact execution', logo: PARTNER_LOGOS.implementers },
+      { name: 'PESONET', role: 'Connectivity and network infrastructure collaboration', logo: PARTNER_LOGOS.pesonet },
+      { name: 'BRICH', role: 'Ecosystem design & innovation support', logo: PARTNER_LOGOS.brich },
     ],
   },
 ];
