@@ -345,6 +345,24 @@ export const PARTNER_LOGOS = {
     height: 110,
     alt: 'BlueCrest College logo',
   },
+  britishCouncil: {
+    src: '/assets/partners/logo-british-council.webp',
+    width: 246,
+    height: 70,
+    alt: 'British Council logo',
+  },
+  vodafoneFoundation: {
+    src: '/assets/partners/logo-vodafone-foundation.webp',
+    width: 140,
+    height: 110,
+    alt: 'Vodafone Ghana Foundation logo',
+  },
+  nsa: {
+    src: '/assets/partners/logo-nsa.webp',
+    width: 176,
+    height: 110,
+    alt: 'National Service Authority (NSA) logo',
+  },
   palmUniversity: {
     src: '/assets/partners/logo-palm-university.webp',
     width: 120,
