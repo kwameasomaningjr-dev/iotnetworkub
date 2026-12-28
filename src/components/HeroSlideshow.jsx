@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
 import { HERO_ASSETS } from '../data/assets';
@@ -41,7 +41,7 @@ const SLIDES = [
   },
 ];
 
-const INTERVAL_MS = 5500;
+const INTERVAL_MS = 3200;
 
 export default function HeroSlideshow() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -49,6 +49,7 @@ export default function HeroSlideshow() {
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
+  const touchStartX = useRef(null);
 
   useEffect(() => {
     if (isPaused) return undefined;
@@ -60,6 +61,20 @@ export default function HeroSlideshow() {
 
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
   const goNext = () => setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const delta = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) > 40) {
+      if (delta < 0) goNext();
+      else goPrev();
+    }
+  };
 
   const current = SLIDES[activeIndex];
 
@@ -81,19 +96,22 @@ export default function HeroSlideshow() {
           setIsPaused(false);
         }
       }}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       aria-roledescription="carousel"
-      aria-label="IoT Network Hub Africa highlights slideshow"
+      aria-label="IoT Network Hub Africa highlights carousel"
     >
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
-        {SLIDES.map((slide, idx) => {
-          const isActive = idx === activeIndex;
-          return (
+        {/* Horizontal Sliding Carousel Track */}
+        <div
+          className="flex h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+          style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
+        >
+          {SLIDES.map((slide, idx) => (
             <div
               key={slide.id}
-              aria-hidden={!isActive}
-              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-                isActive ? 'z-10 opacity-100' : 'z-0 opacity-0 pointer-events-none'
-              }`}
+              aria-hidden={idx !== activeIndex}
+              className="h-full w-full shrink-0"
             >
               <OptimizedImage
                 asset={slide.asset}
@@ -102,8 +120,13 @@ export default function HeroSlideshow() {
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>
-          );
-        })}
+          ))}
+        </div>
+
+        {/* Slide counter pill top-right */}
+        <div className="pointer-events-none absolute right-3 top-3 z-20 rounded-md border border-white/60 bg-slate-900/70 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white backdrop-blur-sm">
+          {String(activeIndex + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
+        </div>
 
         {/* Floating live telemetry badge */}
         <div className="animate-float-subtle pointer-events-none absolute bottom-3 left-3 z-20 inline-flex items-center gap-2 rounded-lg border border-white/70 bg-white/95 px-3 py-1.5 shadow-md backdrop-blur-sm">
@@ -129,7 +152,7 @@ export default function HeroSlideshow() {
           <button
             type="button"
             onClick={() => setIsPaused((p) => !p)}
-            aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
+            aria-label={isPaused ? 'Resume carousel' : 'Pause carousel'}
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/70 bg-white/90 text-[#0F172A] shadow-sm backdrop-blur-sm transition-colors hover:bg-white hover:text-[#0284C7]"
           >
             {isPaused ? (
