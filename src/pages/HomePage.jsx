@@ -18,6 +18,7 @@ import OptimizedImage from '../components/OptimizedImage';
 import MetricStrip from '../components/MetricStrip';
 import Reveal from '../components/Reveal';
 import CircuitBackdrop from '../components/CircuitBackdrop';
+import HeroSlideshow from '../components/HeroSlideshow';
 import {
   EVENTS,
   FEATURED_PARTNER_LOGOS,
@@ -115,35 +116,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <figure className="group overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-sm transition-shadow duration-300 hover:shadow-md">
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
-                  <OptimizedImage
-                    asset={HERO_ASSETS.home}
-                    priority
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                  />
-                  <div className="animate-float-subtle pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white/95 px-3 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#0F172A] shadow-md backdrop-blur-sm">
-                    <span className="relative flex h-2 w-2" aria-hidden="true">
-                      <span className="animate-led-ping absolute inline-flex h-full w-full rounded-full bg-[#059669]" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#059669]" />
-                    </span>
-                    LIVE LABS · ACCRA, GH
-                  </div>
-                </div>
-                <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 font-mono text-[11px] text-[#475569]">
-                  <span className="inline-flex items-center gap-2 font-semibold text-[#0F172A]">
-                    <span
-                      className="h-2 w-2 rounded-full bg-[#059669]"
-                      aria-hidden="true"
-                    />
-                    FIELD TELEMETRY // ACCRA HARDWARE LAB
-                  </span>
-                  <span className="text-[#475569]">
-                    KIT: AUTONOMOUS ROVER · ESP32 · STEMAIDE
-                  </span>
-                </figcaption>
-              </figure>
+              <HeroSlideshow />
             </div>
           </div>
         </div>

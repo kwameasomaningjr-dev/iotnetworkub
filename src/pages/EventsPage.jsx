@@ -19,6 +19,7 @@ import Reveal from '../components/Reveal';
 import { HERO_ASSETS } from '../data/assets';
 import { EVENTS, SITE_INFO } from '../data/siteData';
 import { FIELD_LIMITS, isValidEmail } from '../utils/validation';
+import { sendHubEmail } from '../utils/sendEmail';
 
 const EVENT_CATEGORIES = [
   'All',
@@ -53,6 +54,7 @@ export default function EventsPage() {
   const [email, setEmail] = useState('');
   const [track, setTrack] = useState(RSVP_TRACKS[0]);
   const [formErrors, setFormErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeConfirmation, setActiveConfirmation] = useState(null);
 
@@ -148,22 +150,35 @@ export default function EventsPage() {
     return errors;
   };
 
-  const handleRsvpSubmit = (e) => {
+  const handleRsvpSubmit = async (e) => {
     e.preventDefault();
     if (!modalEvent || isSubmitting) return;
 
     const errors = validateForm();
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
+      setSubmitError('');
       return;
     }
 
     setFormErrors({});
+    setSubmitError('');
     setIsSubmitting(true);
 
-    window.setTimeout(() => {
+    try {
+      const result = await sendHubEmail({
+        type: 'rsvp',
+        name: fullName.trim(),
+        email: email.trim(),
+        meta: {
+          eventTitle: modalEvent.title,
+          eventDate: `${modalEvent.date} · ${modalEvent.time}`,
+          track,
+        },
+      });
+
       const confirmation = {
-        code: generateConfirmationCode(modalEvent.id),
+        code: result.referenceId || generateConfirmationCode(modalEvent.id),
         name: fullName.trim(),
         email: email.trim(),
         track,
@@ -179,8 +194,11 @@ export default function EventsPage() {
         [modalEvent.id]: confirmation,
       }));
       setActiveConfirmation(confirmation);
+    } catch (err) {
+      setSubmitError(err.message);
+    } finally {
       setIsSubmitting(false);
-    }, 550);
+    }
   };
 
   const getRemainingSpots = (eventItem) => {
@@ -677,20 +695,17 @@ export default function EventsPage() {
                       />
                       <div>
                         <p className="text-sm font-semibold text-emerald-950">
-                          Prototype Preview — Seat reservation simulated
+                          RSVP sent to {SITE_INFO.email}
                         </p>
                         <p className="mt-1 text-xs leading-relaxed text-emerald-800">
-                          Demo mode only (not persisted to a server). For official RSVP confirmation at{' '}
-                          {modalEvent.location}, join our{' '}
+                          Your seat request for {modalEvent.location} has been dispatched. Keep your confirmation code handy, or email{' '}
                           <a
-                            href={SITE_INFO.socials.telegram}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href={`mailto:${SITE_INFO.email}`}
                             className="font-semibold underline"
                           >
-                            Telegram community
-                          </a>
-                          .
+                            {SITE_INFO.email}
+                          </a>{' '}
+                          for updates.
                         </p>
                       </div>
                     </div>
@@ -744,6 +759,14 @@ export default function EventsPage() {
                 </div>
               ) : (
                 <form onSubmit={handleRsvpSubmit} noValidate className="space-y-4">
+                  {submitError && (
+                    <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-900">
+                      <span className="font-semibold">{submitError}</span>{' '}
+                      <a href={`mailto:${SITE_INFO.email}`} className="font-semibold underline">
+                        {SITE_INFO.email}
+                      </a>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-canvas px-3.5 py-2.5 text-xs">
                     <span className="inline-flex items-center gap-1.5 text-slate-600">
                       <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />

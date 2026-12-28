@@ -18,6 +18,7 @@ import Reveal from '../components/Reveal';
 import { HERO_ASSETS } from '../data/assets';
 import { SITE_INFO } from '../data/siteData';
 import { FIELD_LIMITS, isValidEmail } from '../utils/validation';
+import { sendHubEmail } from '../utils/sendEmail';
 
 const INQUIRY_CATEGORIES = [
   'General',
@@ -55,8 +56,10 @@ export default function ContactPage() {
     organization: '',
     category: initialCategory,
     message: '',
+    website: '',
   });
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRecord, setSubmittedRecord] = useState(null);
 
@@ -137,12 +140,13 @@ export default function ContactPage() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validateForm(formData);
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      setSubmitError('');
       requestAnimationFrame(() => {
         errorSummaryRef.current?.focus();
       });
@@ -150,12 +154,23 @@ export default function ContactPage() {
     }
 
     setErrors({});
+    setSubmitError('');
     setIsSubmitting(true);
 
-    submitTimerRef.current = setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const result = await sendHubEmail({
+        type: 'contact',
+        name: formData.fullName.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        organization: formData.organization.trim(),
+        category: formData.category,
+        message: formData.message.trim(),
+        website: formData.website,
+      });
+
       setSubmittedRecord({
-        referenceId: generateReferenceId(),
+        referenceId: result.referenceId || generateReferenceId(),
         submittedAt: new Date().toLocaleString('en-GB', {
           dateStyle: 'medium',
           timeStyle: 'short',
@@ -168,7 +183,11 @@ export default function ContactPage() {
         category: formData.category,
         message: formData.message.trim(),
       });
-    }, 900);
+    } catch (err) {
+      setSubmitError(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -179,8 +198,10 @@ export default function ContactPage() {
       organization: '',
       category: resolveCategoryFromParam(searchParams.get('category')),
       message: '',
+      website: '',
     });
     setErrors({});
+    setSubmitError('');
     setSubmittedRecord(null);
   };
 
@@ -306,12 +327,9 @@ export default function ContactPage() {
                         >
                           {SITE_INFO.email}
                         </a>
-                        <a
-                          href={`mailto:${SITE_INFO.partnershipsEmail}`}
-                          className="block rounded-md px-1.5 py-0.5 -mx-1.5 text-xs text-slate-600 transition-all duration-200 hover:bg-sky-50 hover:text-[#0284C7]"
-                        >
-                          Partnerships: {SITE_INFO.partnershipsEmail}
-                        </a>
+                        <p className="text-xs text-slate-600">
+                          All general, partnership, STEMAIDE &amp; media inquiries.
+                        </p>
                       </dd>
                     </div>
                   </div>
@@ -379,7 +397,7 @@ export default function ContactPage() {
                     <div className="flex items-center gap-2.5 text-[#059669]">
                       <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                       <span className="font-mono text-xs font-semibold uppercase tracking-wider">
-                        Prototype Preview · Inquiry Validated
+                        Dispatched to {SITE_INFO.email}
                       </span>
                     </div>
                     <span className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-bold text-[#059669]">
@@ -387,36 +405,18 @@ export default function ContactPage() {
                     </span>
                   </div>
 
-                  <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs leading-relaxed text-amber-950">
-                    <span className="font-mono font-semibold uppercase">Demo Mode:</span>{' '}
-                    This prototype validates and simulates dispatch locally without sending data to a server. For live inquiries, email{' '}
-                    <a
-                      href={`mailto:${SITE_INFO.email}`}
-                      className="font-semibold underline hover:text-amber-800"
-                    >
-                      {SITE_INFO.email}
-                    </a>{' '}
-                    or message us on{' '}
-                    <a
-                      href={SITE_INFO.socials.telegram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold underline hover:text-amber-800"
-                    >
-                      Telegram
-                    </a>
-                    .
-                  </div>
-
                   <h2 className="mt-5 text-2xl font-bold tracking-tight text-slate-900">
                     We have received your message, {submittedRecord.fullName}.
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                    Your inquiry has been routed to the{' '}
-                    <span className="font-semibold text-slate-900">
-                      {submittedRecord.category}
-                    </span>{' '}
-                    desk at our North Ridge, Accra Secretariat. Keep your reference ID below for follow-ups.
+                    Your inquiry has been delivered to{' '}
+                    <a
+                      href={`mailto:${SITE_INFO.email}`}
+                      className="font-semibold text-[#0284C7] hover:underline"
+                    >
+                      {SITE_INFO.email}
+                    </a>{' '}
+                    ({submittedRecord.category} desk, Accra Secretariat). Keep your reference ID below for follow-ups.
                   </p>
 
                   <dl className="mt-6 grid gap-4 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 sm:grid-cols-2">
@@ -544,11 +544,42 @@ export default function ContactPage() {
                     </div>
                   )}
 
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
+                        <div>
+                          <p className="font-semibold">{submitError}</p>
+                          <p className="mt-1 text-xs">
+                            You can also reach us directly at{' '}
+                            <a href={`mailto:${SITE_INFO.email}`} className="font-semibold underline">
+                              {SITE_INFO.email}
+                            </a>
+                            .
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   <form
                     onSubmit={handleSubmit}
                     noValidate
                     className="mt-6 space-y-5"
                   >
+                    <input
+                      type="text"
+                      name="website"
+                      value={formData.website}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
                     <div className="grid gap-5 sm:grid-cols-2">
                       {/* Full Name */}
                       <div>

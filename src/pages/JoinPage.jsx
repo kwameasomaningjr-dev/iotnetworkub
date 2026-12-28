@@ -19,6 +19,7 @@ import Reveal from '../components/Reveal';
 import { HERO_ASSETS } from '../data/assets';
 import { JOIN_TRACKS, SITE_INFO } from '../data/siteData';
 import { FIELD_LIMITS, isValidEmail } from '../utils/validation';
+import { sendHubEmail } from '../utils/sendEmail';
 
 const TRACK_META = {
   makers: {
@@ -71,8 +72,10 @@ export default function JoinPage() {
     specialty: VOLUNTEER_ROLES[0],
     availability: VOLUNTEER_AVAILABILITY[0],
     note: '',
+    website: '',
   });
   const [volErrors, setVolErrors] = useState({});
+  const [volSubmitError, setVolSubmitError] = useState('');
   const [volSubmitting, setVolSubmitting] = useState(false);
   const [volSubmitted, setVolSubmitted] = useState(null);
   const timerRef = useRef(null);
@@ -96,7 +99,7 @@ export default function JoinPage() {
     }
   };
 
-  const handleVolSubmit = (e) => {
+  const handleVolSubmit = async (e) => {
     e.preventDefault();
     const errors = {};
     const name = volForm.name.trim();
@@ -125,17 +128,35 @@ export default function JoinPage() {
 
     if (Object.keys(errors).length > 0) {
       setVolErrors(errors);
+      setVolSubmitError('');
       return;
     }
 
+    setVolErrors({});
+    setVolSubmitError('');
     setVolSubmitting(true);
-    timerRef.current = setTimeout(() => {
-      setVolSubmitting(false);
+
+    try {
+      const result = await sendHubEmail({
+        type: 'volunteer',
+        name,
+        email,
+        message: note,
+        website: volForm.website,
+        meta: {
+          specialty: volForm.specialty,
+          availability: volForm.availability,
+        },
+      });
       setVolSubmitted({
-        referenceId: generateVolunteerRef(),
+        referenceId: result.referenceId || generateVolunteerRef(),
         ...volForm,
       });
-    }, 700);
+    } catch (err) {
+      setVolSubmitError(err.message);
+    } finally {
+      setVolSubmitting(false);
+    }
   };
 
   const resetVolForm = () => {
@@ -145,8 +166,10 @@ export default function JoinPage() {
       specialty: VOLUNTEER_ROLES[0],
       availability: VOLUNTEER_AVAILABILITY[0],
       note: '',
+      website: '',
     });
     setVolErrors({});
+    setVolSubmitError('');
     setVolSubmitted(null);
   };
 
@@ -583,26 +606,22 @@ export default function JoinPage() {
                     <div className="flex items-center gap-2.5 text-[#059669]">
                       <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                       <span className="font-mono text-xs font-semibold uppercase tracking-wider">
-                        Prototype Preview · Volunteer Interest Validated
+                        Sent to {SITE_INFO.email}
                       </span>
                     </div>
-                    <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs text-amber-950">
-                      <span className="font-mono font-semibold uppercase">Demo Mode:</span>{' '}
-                      Not sent to a live backend yet. Reach us directly at{' '}
-                      <a href={`mailto:${SITE_INFO.email}`} className="font-semibold underline">
-                        {SITE_INFO.email}
-                      </a>
-                      .
-                    </p>
                     <h4 className="mt-3 text-lg font-bold text-[#0F172A]">
                       Thank you, {volSubmitted.name}!
                     </h4>
                     <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
-                      Our community operations team in Accra has received your mentor interest and will reach out to{' '}
+                      Your mentor &amp; volunteer interest has been sent to{' '}
+                      <a href={`mailto:${SITE_INFO.email}`} className="font-semibold text-[#0284C7] hover:underline">
+                        {SITE_INFO.email}
+                      </a>
+                      . Our team will reach out to{' '}
                       <span className="font-medium text-[#0F172A]">
                         {volSubmitted.email}
                       </span>{' '}
-                      with upcoming workshop and sprint schedules.
+                      with upcoming workshop schedules.
                     </p>
 
                     <dl className="mt-5 grid gap-3 rounded-lg border border-slate-200 bg-[#F8FAFC] p-4 sm:grid-cols-2">
@@ -658,6 +677,24 @@ export default function JoinPage() {
                     noValidate
                     className="mt-6 space-y-5"
                   >
+                    <input
+                      type="text"
+                      name="website"
+                      value={volForm.website}
+                      onChange={handleVolChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
+                    {volSubmitError && (
+                      <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-900">
+                        <span className="font-semibold">{volSubmitError}</span>{' '}
+                        <a href={`mailto:${SITE_INFO.email}`} className="font-semibold underline">
+                          {SITE_INFO.email}
+                        </a>
+                      </div>
+                    )}
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label

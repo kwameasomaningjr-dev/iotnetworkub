@@ -11,7 +11,8 @@ import OptimizedImage from '../components/OptimizedImage';
 import Reveal from '../components/Reveal';
 import {
   CORE_COMMUNITY_LEADS,
-  LEADERSHIP_TEAM,
+  EXECUTIVE_TEAM,
+  FOUNDING_TEAM,
   RECOGNITION_AWARDS,
 } from '../data/siteData';
 import { HERO_ASSETS, MERCH_ASSETS } from '../data/assets';
@@ -271,19 +272,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Leadership Team Grid */}
+      {/* Founding & Executive Team Grid */}
       <section
         aria-labelledby="leadership-heading"
         className="bg-[#F8FAFC] py-16 lg:py-20"
       >
         <div className="container-shell">
           <div className="max-w-2xl">
-            <p className="mono-eyebrow">LEADERSHIP</p>
+            <p className="mono-eyebrow">FOUNDING TEAM</p>
             <h2
               id="leadership-heading"
               className="mt-2 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl"
             >
-              Executive &amp; Founding Leadership
+              Founding &amp; Executive Leadership
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#475569]">
               Guiding IoT Network Hub Africa’s continental community strategy,
@@ -292,7 +293,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
-            {LEADERSHIP_TEAM.map((leader, idx) => (
+            {FOUNDING_TEAM.map((leader, idx) => (
               <Reveal
                 key={leader.name}
                 delay={idx * 100}
@@ -343,6 +344,40 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
+
+          {EXECUTIVE_TEAM.length > 0 && (
+            <div className="mt-14 border-t border-[#E2E8F0] pt-12">
+              <div className="max-w-2xl">
+                <p className="mono-eyebrow">EXECUTIVE TEAM</p>
+                <h3 className="mt-2 text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+                  Executive Leadership
+                </h3>
+              </div>
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {EXECUTIVE_TEAM.map((exec, idx) => (
+                  <Reveal key={exec.name} delay={idx * 80} direction="up" className="h-full">
+                    <article className="editorial-card-lift flex h-full flex-col overflow-hidden">
+                      {exec.portrait && (
+                        <div className="aspect-square w-full overflow-hidden border-b border-[#E2E8F0] bg-slate-100">
+                          <OptimizedImage
+                            asset={exec.portrait}
+                            altOverride={`${exec.name}, ${exec.role}`}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      )}
+                      <div className="p-5">
+                        <h4 className="text-base font-bold text-[#0F172A]">{exec.name}</h4>
+                        {exec.role && (
+                          <p className="mt-1 text-sm font-semibold text-[#0284C7]">{exec.role}</p>
+                        )}
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -367,7 +402,7 @@ export default function AboutPage() {
               </p>
             </div>
             <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#475569]">
-              {LEADERSHIP_TEAM.length + CORE_COMMUNITY_LEADS.length} Team Members
+              {FOUNDING_TEAM.length + EXECUTIVE_TEAM.length + CORE_COMMUNITY_LEADS.length} Team Members
             </p>
           </div>
 

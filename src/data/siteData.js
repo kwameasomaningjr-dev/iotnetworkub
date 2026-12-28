@@ -5,8 +5,8 @@ export const SITE_INFO = {
   shortName: 'IoT Network Hub',
   tagline: 'The Community of the Future',
   domain: 'https://iotnetworkhub.org',
-  email: 'info@iotnetworkhub.org',
-  partnershipsEmail: 'partnerships@iotnetworkhub.org',
+  email: 'office@iotnetworkhub.org',
+  partnershipsEmail: 'office@iotnetworkhub.org',
   phone: '+233 548 889 998',
   digitalAddress: 'GA-079-3146',
   location: 'GI-KACE (formerly AITI-KACE), Accra, Ghana',
@@ -459,7 +459,7 @@ export const COLLABORATION_FRAMEWORKS = [
   },
 ];
 
-export const LEADERSHIP_TEAM = [
+export const FOUNDING_TEAM = [
   {
     name: 'Joshua Opoku Agyemang',
     role: 'Co-Founder & President',
@@ -477,6 +477,11 @@ export const LEADERSHIP_TEAM = [
     portrait: TEAM_PORTRAITS[14],
   },
 ];
+
+// Populated once the updated Executive Team roster is finalized.
+export const EXECUTIVE_TEAM = [];
+
+export const LEADERSHIP_TEAM = FOUNDING_TEAM;
 
 export const CORE_COMMUNITY_LEADS = [
   { id: 'theorose-elikplim-dzineku', name: 'Theorose Elikplim Dzineku', portrait: TEAM_PORTRAITS[15] },

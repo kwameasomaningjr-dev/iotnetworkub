@@ -34,13 +34,20 @@ export default function Footer() {
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <a
-                href={SITE_INFO.socials.telegram}
-                target="_blank"
-                rel="noreferrer"
+                href={`mailto:${SITE_INFO.email}`}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#0284C7] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0369A1]"
               >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                Email Office
+              </a>
+              <a
+                href={SITE_INFO.socials.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+              >
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                Join Telegram
+                Telegram
               </a>
               <Link
                 to="/partners"
