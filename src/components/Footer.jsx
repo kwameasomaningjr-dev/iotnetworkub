@@ -214,9 +214,20 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {SITE_INFO.name}. All rights reserved.
           </p>
-          <p className="font-mono">
-            Founded {SITE_INFO.foundedYear} · Accra, Ghana · @iotnetworkhub
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono">
+            <span>Founded {SITE_INFO.foundedYear} · Accra, Ghana · @iotnetworkhub</span>
+            <span className="hidden text-slate-700 sm:inline" aria-hidden="true">|</span>
+            <a
+              href="https://eadevgroup.tech"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-sky-400"
+            >
+              <span>Built by</span>
+              <span className="font-semibold text-slate-200">Elite Algorithm Dev Group</span>
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

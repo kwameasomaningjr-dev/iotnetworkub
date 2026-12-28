@@ -333,6 +333,7 @@ export const PARTNER_CATEGORIES = [
       { name: 'Google', role: 'Global technology & developer ecosystem collaboration', logo: PARTNER_LOGOS.google },
       { name: 'NVIDIA', role: 'Edge AI & accelerated computing ecosystem support', logo: PARTNER_LOGOS.nvidia },
       { name: 'Arduino', role: 'Open-source microcontroller platform & maker alignment', logo: PARTNER_LOGOS.arduino },
+      { name: 'Elite Algorithm Dev Group', role: 'Official Technology Partner — web platform architecture, performance engineering & digital infrastructure', logo: PARTNER_LOGOS.eaDevGroup },
       { name: 'ALX', role: 'Pan-African software engineering & tech talent pipeline', logo: PARTNER_LOGOS.alx },
       { name: 'WACREN', role: 'West and Central African Research and Education Network', logo: PARTNER_LOGOS.wacren },
       { name: 'EURIDICE', role: 'Digital education & interdisciplinary research collaboration', logo: PARTNER_LOGOS.euridice },
@@ -421,6 +422,7 @@ export const FEATURED_PARTNER_LOGOS = [
   { name: 'AI Association of Ghana', logo: PARTNER_LOGOS.aiag },
   { name: 'IIPGH', logo: PARTNER_LOGOS.iipgh },
   { name: 'OpenLabs NIIT Ghana', logo: PARTNER_LOGOS.openlabsNiit },
+  { name: 'Elite Algorithm Dev Group', logo: PARTNER_LOGOS.eaDevGroup },
 ];
 
 export const COLLABORATION_FRAMEWORKS = [

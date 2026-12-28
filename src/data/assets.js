@@ -363,6 +363,12 @@ export const PARTNER_LOGOS = {
     height: 110,
     alt: 'National Service Authority (NSA) logo',
   },
+  eaDevGroup: {
+    src: '/assets/partners/logo-ea-dev-group.webp',
+    width: 320,
+    height: 82,
+    alt: 'Elite Algorithm Dev Group — Official Technology Partner logo',
+  },
   palmUniversity: {
     src: '/assets/partners/logo-palm-university.webp',
     width: 120,
